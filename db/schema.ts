@@ -19,6 +19,7 @@ export const languageEnum = pgEnum('channel_language', [
 export const countryEnum = pgEnum('channel_country', [
   'Australia',
   'Canada',
+  'Denmark',
   'Germany',
   'India',
   'Norway',

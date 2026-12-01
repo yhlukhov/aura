@@ -3,6 +3,7 @@ import type { NewChannel } from '@/db/schema'
 export const countries = [
   'Australia',
   'Canada',
+  'Denmark',
   'Germany',
   'India',
   'Norway',
