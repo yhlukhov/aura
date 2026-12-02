@@ -6,6 +6,7 @@ export const countries = [
   'Denmark',
   'Germany',
   'India',
+  'Indonesia',
   'Norway',
   'Russia',
   'Turkey',
