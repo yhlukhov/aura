@@ -7,20 +7,22 @@ import { addLinkAction } from '@/actions/adminChannelActions'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
 import type { Channel } from '@/db/schema'
 import { breadcrumb } from './breadcrumb.stylex'
+import { useTranslation } from 'react-i18next'
 
 export function AddLinkForm({ channel }: { channel: Channel }) {
+  const { t } = useTranslation()
   const [error, formAction, isPending] = useActionState(addLinkAction, null)
 
   return (
     <main {...stylex.props(styles.page)}>
       <header {...stylex.props(styles.header)}>
-        <nav aria-label='Breadcrumb' {...stylex.props(styles.eyebrow)}>
+        <nav aria-label={t('breadcrumb', 'Breadcrumb')} {...stylex.props(styles.eyebrow)}>
           <Link href='/' {...stylex.props(breadcrumb.link)}>
-            AURA
+            {t('aura3', 'AURA')}
           </Link>
           <span aria-hidden='true'>·</span>
           <Link href='/admin' {...stylex.props(breadcrumb.link)}>
-            ADMIN
+            {t('admin2', 'ADMIN')}
           </Link>
           <span aria-hidden='true'>·</span>
           <Link
@@ -30,11 +32,13 @@ export function AddLinkForm({ channel }: { channel: Channel }) {
             {channel.name}
           </Link>
         </nav>
-        <h1 {...stylex.props(styles.title)}>Add a link</h1>
+        <h1 {...stylex.props(styles.title)}>{t('addALink', 'Add a link')}</h1>
         <p {...stylex.props(styles.intro)}>
-          Add a link to{' '}
-          <span {...stylex.props(styles.channelName)}>{channel.name}</span>
-          {' '}links.
+          {t(
+            'addALinkToChannel',
+            'Add a link to {{name}}’s collection of links.',
+            { name: channel.name },
+          )}
         </p>
       </header>
 
@@ -43,13 +47,13 @@ export function AddLinkForm({ channel }: { channel: Channel }) {
 
         {error && (
           <div role='alert' {...stylex.props(styles.error)}>
-            {error}
+            {t(error, error)}
           </div>
         )}
 
         <div {...stylex.props(styles.fields)}>
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Link name</span>
+            <span {...stylex.props(styles.label)}>{t('linkName', 'Link name')}</span>
             <input
               data-add-link-input
               name='name'
@@ -62,7 +66,7 @@ export function AddLinkForm({ channel }: { channel: Channel }) {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Link URL</span>
+            <span {...stylex.props(styles.label)}>{t('linkUrl', 'Link URL')}</span>
             <input
               data-add-link-input
               name='url'
@@ -75,7 +79,7 @@ export function AddLinkForm({ channel }: { channel: Channel }) {
           </label>
 
           <label {...stylex.props(styles.field, styles.fullWidth)}>
-            <span {...stylex.props(styles.label)}>Icon image URL</span>
+            <span {...stylex.props(styles.label)}>{t('iconImageUrl', 'Icon image URL')}</span>
             <input
               data-add-link-input
               name='imageUrl'
@@ -85,7 +89,7 @@ export function AddLinkForm({ channel }: { channel: Channel }) {
               {...stylex.props(styles.input)}
             />
             <span {...stylex.props(styles.help)}>
-              Use an image URL or a path within this site.
+              {t('useAnImageUrlOrAPathWithinThisSite', 'Use an image URL or a path within this site.')}
             </span>
           </label>
         </div>
@@ -95,14 +99,14 @@ export function AddLinkForm({ channel }: { channel: Channel }) {
             href={`/admin/channel/${channel.id}`}
             {...stylex.props(styles.cancel)}
           >
-            Cancel
+            {t('cancel', 'Cancel')}
           </Link>
           <button
             type='submit'
             disabled={isPending}
             {...stylex.props(styles.submit)}
           >
-            {isPending ? 'Adding…' : 'Add link'}
+            {isPending ? t('adding', 'Adding…') : t('addLink', 'Add link')}
           </button>
         </div>
       </form>
@@ -151,11 +155,6 @@ const styles = stylex.create({
     fontFamily: 'var(--font-spiritual-classic), Georgia, serif',
     fontSize: '16px',
     lineHeight: 1.5,
-  },
-  channelName: {
-    fontFamily: 'var(--font-spiritual-display), Georgia, serif',
-    fontSize: '1.2em',
-    fontWeight: 700,
   },
   form: {
     width: 'min(100%, 760px)',

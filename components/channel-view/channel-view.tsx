@@ -6,6 +6,7 @@ import type { Channel, Link as ChannelLink, Video } from '@/db/schema'
 import { ChannelProfile } from './channel-profile'
 import { ChannelVideoList } from '@/components/channel-videos-view/channel-video-list'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
+import { useTranslation } from 'react-i18next'
 
 type ChannelWithContent = Channel & {
   links: ChannelLink[]
@@ -14,17 +15,32 @@ type ChannelWithContent = Channel & {
 
 export function ChannelView({
   channel,
-  emptyMessage = 'Channel not found.',
+  emptyMessage,
+  emptyMessageKey = 'channelNotFound',
   editHref,
   showAddVideo = false,
 }: {
   channel: ChannelWithContent | undefined
   emptyMessage?: string
+  emptyMessageKey?: string
   editHref?: string
   showAddVideo?: boolean
 }) {
+  const { t } = useTranslation()
   if (!channel) {
-    return <NoChannelFound message={emptyMessage} />
+    return (
+      <NoChannelFound
+        message={
+          emptyMessage ??
+          t(
+            emptyMessageKey,
+            emptyMessageKey === 'invalidChannelId'
+              ? 'Invalid channel ID.'
+              : 'Channel not found.',
+          )
+        }
+      />
+    )
   }
 
   const { videos, ...channelProfile } = channel
@@ -33,21 +49,21 @@ export function ChannelView({
     <main {...stylex.props(styles.root)}>
       <div {...stylex.props(styles.content)}>
         {showAddVideo ? (
-          <nav aria-label='Breadcrumb' {...stylex.props(styles.breadcrumbNav)}>
+          <nav aria-label={t('breadcrumb', 'Breadcrumb')} {...stylex.props(styles.breadcrumbNav)}>
             <Link href='/' {...stylex.props(styles.breadcrumb)}>
-              Aura
+              {t('aura2', 'Aura')}
             </Link>
             <span aria-hidden='true' {...stylex.props(styles.breadcrumbSeparator)}>
               ·
             </span>
             <Link href='/admin' {...stylex.props(styles.breadcrumb)}>
-              Admin
+              {t('admin', 'Admin')}
             </Link>
           </nav>
         ) : (
           <div {...stylex.props(styles.breadcrumbCenter)}>
             <Link href='/' {...stylex.props(styles.breadcrumb)}>
-              AURA SPACE
+              {t('auraSpace', 'AURA SPACE')}
             </Link>
           </div>
         )}
@@ -66,16 +82,19 @@ export function ChannelView({
   )
 }
 
-const NoChannelFound = ({ message }: { message: string }) => (
+const NoChannelFound = ({ message }: { message: string }) => {
+  const { t } = useTranslation()
+  return (
   <main {...stylex.props(styles.root)}>
     <div {...stylex.props(styles.content)}>
       <Link href='/' {...stylex.props(styles.breadcrumb)}>
-        AURA SPACE
+        {t('auraSpace', 'AURA SPACE')}
       </Link>
       <p {...stylex.props(styles.notFound)}>{message}</p>
     </div>
   </main>
 )
+}
 
 const styles = stylex.create({
   root: {

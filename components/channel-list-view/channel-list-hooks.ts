@@ -98,7 +98,7 @@ export function useFetchPage({
       } catch (error: unknown) {
         if (currentRequestId === requestId.current) {
           console.error('Failed to load channel page.', error)
-          setLoadError('Unable to load channels. Please try again.')
+          setLoadError('unableToLoadChannelsPleaseTryAgain')
         }
       } finally {
         if (currentRequestId === requestId.current) {

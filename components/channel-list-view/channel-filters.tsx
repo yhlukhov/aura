@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { Channel } from '@/db/schema'
 import { colors } from './tokens.stylex'
 import { countryAtom, languageAtom } from '@/lib/store'
+import { useTranslation } from 'react-i18next'
 
 function FilterSelect({
   value,
@@ -114,6 +115,7 @@ export function ChannelFilters({
   countryOptions: readonly Channel['country'][]
   languageOptions: readonly Channel['language'][]
 }) {
+  const { t } = useTranslation()
   const [language, setLanguage] = useAtom(languageAtom)
   const [country, setCountry] = useAtom(countryAtom)
 
@@ -122,10 +124,12 @@ export function ChannelFilters({
       <label {...stylex.props(styles.filter)}>
         <FilterSelect
           value={language}
-          allLabel="All languages"
+          allLabel={t('allLanguages', 'All languages')}
           options={languageOptions}
           formatOption={(option) =>
-            option.charAt(0).toUpperCase() + option.slice(1)
+            option === 'silent'
+              ? t('silentNoSpokenLanguage', 'Silent / no spoken language')
+              : t(option, option.charAt(0).toUpperCase() + option.slice(1))
           }
           onChange={setLanguage}
         />
@@ -133,8 +137,9 @@ export function ChannelFilters({
       <label {...stylex.props(styles.filter)}>
         <FilterSelect
           value={country}
-          allLabel="All countries"
+          allLabel={t('allCountries', 'All countries')}
           options={countryOptions}
+          formatOption={(option) => t(option, option)}
           onChange={setCountry}
         />
       </label>

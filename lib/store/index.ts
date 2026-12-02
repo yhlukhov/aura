@@ -1,6 +1,6 @@
+import { atom } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'
-import { getDefaultLocation } from './utils'
 
-export const locationAtom = atomWithStorage('location', getDefaultLocation())
+export const locationAtom = atom<'en' | 'ru' | 'ua'>('en')
 export const languageAtom = atomWithStorage('language', '')
 export const countryAtom = atomWithStorage('country', '')

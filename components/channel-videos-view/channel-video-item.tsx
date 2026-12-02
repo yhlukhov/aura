@@ -3,8 +3,10 @@ import Link from 'next/link'
 import * as stylex from '@stylexjs/stylex'
 import type { Video } from '@/db/schema'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
+import { useTranslation } from 'react-i18next'
 
 export function ChannelVideoItem({ video }: { video: Video }) {
+  const { t } = useTranslation()
   const youtubeId = getYouTubeVideoId(video.url)
 
   return (
@@ -13,7 +15,7 @@ export function ChannelVideoItem({ video }: { video: Video }) {
         href={video.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Watch ${video.title}`}
+        aria-label={t('watchTitle', 'Watch {{title}}', { title: video.title })}
         {...stylex.props(styles.thumbnail)}
       >
         {youtubeId ? (
@@ -27,7 +29,7 @@ export function ChannelVideoItem({ video }: { video: Video }) {
           />
         ) : (
           <div aria-hidden="true" {...stylex.props(styles.placeholder)}>
-            <span {...stylex.props(styles.placeholderMark)}>AURA</span>
+            <span {...stylex.props(styles.placeholderMark)}>{t('aura3', 'AURA')}</span>
             <span {...stylex.props(styles.placeholderTitle)}>{video.title}</span>
           </div>
         )}
@@ -54,6 +56,7 @@ export function ChannelVideoItem({ video }: { video: Video }) {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
+            timeZone: 'UTC',
           }).format(video.createdAt)}
         </p>
       </div>

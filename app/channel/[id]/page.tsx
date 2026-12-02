@@ -13,7 +13,12 @@ export default async function ChannelPage({ params }: Props) {
   const channelId = Number(id)
 
   if (!Number.isSafeInteger(channelId) || channelId < 1) {
-    return <ChannelView channel={undefined} emptyMessage="Invalid channel ID." />
+    return (
+      <ChannelView
+        channel={undefined}
+        emptyMessageKey="invalidChannelId"
+      />
+    )
   }
 
   const channel = await getChannel(channelId)

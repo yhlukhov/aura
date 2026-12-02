@@ -8,6 +8,7 @@ import type { Channel, Link as ChannelLink } from '@/db/schema'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
 import { channelActionButton } from './channel-action-button.stylex'
 import { ChannelLinkItem } from './channel-link-item'
+import { useTranslation } from 'react-i18next'
 
 type ChannelProfileData = Pick<
   Channel,
@@ -31,6 +32,7 @@ export function ChannelProfile({
   videoCount: number
   editHref?: string
 }) {
+  const { t } = useTranslation()
   const descriptionRef = useRef<HTMLParagraphElement>(null)
   const [isExpandable, setIsExpandable] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
@@ -48,10 +50,12 @@ export function ChannelProfile({
         <div {...stylex.props(styles.cover)}>
           <Image
             src={channel.topImageUrl}
-            alt={`${channel.name} cover`}
+            alt={t('nameCover', '{{name}} cover', { name: channel.name })}
             fill
             priority
             sizes='(max-width: 700px) 100vw, 1400px'
+            loading='eager'
+            fetchPriority='high'
             unoptimized
             {...stylex.props(styles.coverImage)}
           />
@@ -68,9 +72,11 @@ export function ChannelProfile({
           <div {...stylex.props(styles.avatar)}>
             <Image
               src={channel.imageUrl}
-              alt={`${channel.name} profile`}
+              alt={t('nameProfile', '{{name}} profile', { name: channel.name })}
               fill
               sizes='(max-width: 700px) 104px, 164px'
+              loading='eager'
+              fetchPriority='high'
               unoptimized
               {...stylex.props(styles.avatarImage)}
             />
@@ -84,7 +90,7 @@ export function ChannelProfile({
             </Link>
             {editHref && (
               <Link href={editHref} {...stylex.props(channelActionButton.root)}>
-                Edit
+                {t('edit', 'Edit')}
               </Link>
             )}
           </div>
@@ -98,7 +104,7 @@ export function ChannelProfile({
             <span {...stylex.props(styles.meta)}> · {channel.country}</span>
             <span {...stylex.props(styles.meta)}>
               {' '}
-              · {videoCount} {videoCount === 1 ? 'video' : 'videos'}
+              {t('countVideos', { defaultValue_one: '· {{count}} video', defaultValue_other: '· {{count}} videos', count: videoCount })}
             </span>
           </Link>
 
@@ -129,14 +135,14 @@ export function ChannelProfile({
               data-channel-description-toggle
               {...stylex.props(styles.expandButton)}
             >
-              {isExpanded ? 'Show less' : '… Show more'}
+              {isExpanded ? t('showLess', 'Show less') : t('showMore', '… Show more')}
             </button>
           )}
 
-          {channelPriceMarkers(channel.price)}
+          {channelPriceMarkers(channel.price, t)}
 
           <nav
-            aria-label={`${channel.name} links`}
+            aria-label={t('nameLinks', '{{name}} links', { name: channel.name })}
             {...stylex.props(styles.links)}
           >
             <div {...stylex.props(styles.linkItems)}>
@@ -145,7 +151,7 @@ export function ChannelProfile({
                   <ChannelLinkItem key={link.id} link={link} />
                 ))
               ) : (
-                <p {...stylex.props(styles.noLinks)}>No links added yet.</p>
+                <p {...stylex.props(styles.noLinks)}>{t('noLinksAddedYet', 'No links added yet.')}</p>
               )}
             </div>
             {editHref && (
@@ -153,7 +159,7 @@ export function ChannelProfile({
                 href={`/admin/channel/${channel.id}/add-link`}
                 {...stylex.props(channelActionButton.root)}
               >
-                Add link
+                {t('addLink', 'Add link')}
               </Link>
             )}
           </nav>
@@ -163,10 +169,13 @@ export function ChannelProfile({
   )
 }
 
-function channelPriceMarkers(price: ("free" | "membership" | "donation")[] | null) {
+function channelPriceMarkers(
+  price: ("free" | "membership" | "donation")[] | null,
+  translate: (key: string, fallback: string) => string,
+) {
   {
     return price && price.length > 0 && (
-      <ul aria-label='Pricing options' {...stylex.props(styles.prices)}>
+      <ul aria-label={translate('pricingOptions', 'Pricing options')} {...stylex.props(styles.prices)}>
         {price.map((price, index) => (
           <li key={`${price}-${index}`} {...stylex.props(styles.price)}>
             <span
@@ -178,7 +187,7 @@ function channelPriceMarkers(price: ("free" | "membership" | "donation")[] | nul
                 price === 'donation' && styles.donationMarker,
               )}
             />
-            {price}
+            {translate(price, price)}
           </li>
         ))}
       </ul>

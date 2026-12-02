@@ -7,20 +7,22 @@ import { addVideoAction } from '@/actions/adminChannelActions'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
 import { Channel } from '@/db/schema'
 import { breadcrumb } from './breadcrumb.stylex'
+import { useTranslation } from 'react-i18next'
 
 export function AddVideoForm({ channel }: { channel: Channel }) {
+  const { t } = useTranslation()
   const [error, formAction, isPending] = useActionState(addVideoAction, null)
 
   return (
     <main {...stylex.props(styles.page)}>
       <header {...stylex.props(styles.header)}>
-        <nav aria-label='Breadcrumb' {...stylex.props(styles.eyebrow)}>
+        <nav aria-label={t('breadcrumb', 'Breadcrumb')} {...stylex.props(styles.eyebrow)}>
           <Link href='/' {...stylex.props(breadcrumb.link)}>
-            AURA
+            {t('aura3', 'AURA')}
           </Link>
           <span aria-hidden='true'> · </span>
           <Link href='/admin' {...stylex.props(breadcrumb.link)}>
-            ADMIN
+            {t('admin2', 'ADMIN')}
           </Link>
           <span aria-hidden='true'> · </span>
           <Link
@@ -30,11 +32,13 @@ export function AddVideoForm({ channel }: { channel: Channel }) {
             {channel.name}
           </Link>
         </nav>
-        <h1 {...stylex.props(styles.title)}>Add a video</h1>
+        <h1 {...stylex.props(styles.title)}>{t('addAVideo', 'Add a video')}</h1>
         <p {...stylex.props(styles.intro)}>
-          Add a video to{' '}
-          <span {...stylex.props(styles.channelName)}>{channel.name}</span>
-          {' '}inspiration collection.
+          {t(
+            'addAVideoToChannel',
+            'Add a video to {{name}}’s inspiration collection.',
+            { name: channel.name },
+          )}
         </p>
       </header>
 
@@ -43,13 +47,13 @@ export function AddVideoForm({ channel }: { channel: Channel }) {
 
         {error && (
           <div role='alert' {...stylex.props(styles.error)}>
-            {error}
+            {t(error, error)}
           </div>
         )}
 
         <div {...stylex.props(styles.fields)}>
           <label {...stylex.props(styles.field, styles.fullWidth)}>
-            <span {...stylex.props(styles.label)}>Video title</span>
+            <span {...stylex.props(styles.label)}>{t('videoTitle', 'Video title')}</span>
             <input
               data-add-video-input
               name='title'
@@ -61,7 +65,7 @@ export function AddVideoForm({ channel }: { channel: Channel }) {
           </label>
 
           <label {...stylex.props(styles.field, styles.fullWidth)}>
-            <span {...stylex.props(styles.label)}>Video URL</span>
+            <span {...stylex.props(styles.label)}>{t('videoUrl', 'Video URL')}</span>
             <input
               data-add-video-input
               name='url'
@@ -74,7 +78,7 @@ export function AddVideoForm({ channel }: { channel: Channel }) {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Duration (seconds)</span>
+            <span {...stylex.props(styles.label)}>{t('durationSeconds', 'Duration (seconds)')}</span>
             <input
               data-add-video-input
               name='duration'
@@ -89,7 +93,7 @@ export function AddVideoForm({ channel }: { channel: Channel }) {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Creation date</span>
+            <span {...stylex.props(styles.label)}>{t('creationDate', 'Creation date')}</span>
             <input
               data-add-video-input
               name='createdAt'
@@ -106,14 +110,14 @@ export function AddVideoForm({ channel }: { channel: Channel }) {
             href={`/admin/channel/${channel.id}`}
             {...stylex.props(styles.cancel)}
           >
-            Cancel
+            {t('cancel', 'Cancel')}
           </Link>
           <button
             type='submit'
             disabled={isPending}
             {...stylex.props(styles.submit)}
           >
-            {isPending ? 'Adding…' : 'Add video'}
+            {isPending ? t('adding', 'Adding…') : t('addVideo', 'Add video')}
           </button>
         </div>
       </form>
@@ -158,12 +162,6 @@ const styles = stylex.create({
     fontFamily: 'var(--font-spiritual-classic), Georgia, serif',
     fontSize: '16px',
     lineHeight: 1.5,
-  },
-  channelName: {
-    fontFamily: 'var(--font-spiritual-display), Georgia, serif',
-    fontSize: '1.2em',
-    fontWeight: 700,
-    color: colors.darkPink,
   },
   form: {
     width: 'min(100%, 760px)',
