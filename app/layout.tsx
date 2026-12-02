@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import {
   Cormorant_Garamond,
   Lora,
   Playfair_Display,
 } from "next/font/google";
 import {Providers} from "@/components/providers";
+import { getLocationFromAcceptLanguage, isSiteLocale } from "@/lib/store/utils";
 import "./globals.css";
 
 const spiritualDisplay = Cormorant_Garamond({
@@ -30,19 +32,28 @@ const spiritualClassic = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "AURA ✦ Простір духовних практик та медитацій",
+  title: 'AURA ✦ Spiritual Practice & Meditation Space',
   description:
-    "Сучасна платформа для анонсування, пошуку та промоції каналів та подій у сфері медитацій, Рейкі, звукотерапії та енергопрактик.",
+    'A space for sharing, discovering, and promoting meditation, Reiki, sound therapy, and energy practices.',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const instant = false
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const cookieStore = await cookies();
+  const requestHeaders = await headers();
+  const storedLocale = cookieStore.get("aura-location")?.value;
+  const initialLocale =
+    getLocationFromAcceptLanguage(requestHeaders.get("accept-language")) ??
+    (isSiteLocale(storedLocale) ? storedLocale : "en");
+
   return (
     <html
-      lang="en"
+      lang={initialLocale === "ua" ? "uk" : initialLocale}
       className={`${spiritualDisplay.variable} ${spiritualItalic.variable} ${spiritualClassic.variable}`}
     >
       <body>
-        <Providers>{children}</Providers>
+        <Providers initialLocale={initialLocale}>{children}</Providers>
       </body>
     </html>
   );

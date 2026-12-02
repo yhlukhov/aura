@@ -7,8 +7,10 @@ import { colors } from './tokens.stylex'
 import { createChannelAction } from '@/actions/adminChannelActions'
 import { breadcrumb } from './breadcrumb.stylex'
 import { countries } from './utils'
+import { useTranslation } from 'react-i18next'
 
 export function CreateChannelForm() {
+  const { t } = useTranslation()
   const [error, formAction, isPending] = useActionState(
     createChannelAction,
     null,
@@ -19,29 +21,29 @@ export function CreateChannelForm() {
       <header {...stylex.props(styles.header)}>
         <p {...stylex.props(styles.eyebrow)}>
           <Link href='/' {...stylex.props(breadcrumb.link)}>
-            AURA
+            {t('aura3', 'AURA')}
           </Link>
           {' · '}
           <Link href='/admin' {...stylex.props(breadcrumb.link)}>
-            ADMIN
+            {t('admin2', 'ADMIN')}
           </Link>
         </p>
-        <h1 {...stylex.props(styles.title)}>Create a channel</h1>
+        <h1 {...stylex.props(styles.title)}>{t('createAChannel', 'Create a channel')}</h1>
         <p {...stylex.props(styles.intro)}>
-          Add a new space for inspiration and spiritual growth.
+          {t('addANewSpaceForInspirationAndSpiritual', 'Add a new space for inspiration and spiritual growth.')}
         </p>
       </header>
 
       <form action={formAction} {...stylex.props(styles.form)}>
         {error && (
           <div role='alert' {...stylex.props(styles.error)}>
-            {error}
+            {t(error, error)}
           </div>
         )}
 
         <div {...stylex.props(styles.fields)}>
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Channel name</span>
+            <span {...stylex.props(styles.label)}>{t('channelName', 'Channel name')}</span>
             <input
               data-create-channel-input
               name='name'
@@ -54,7 +56,7 @@ export function CreateChannelForm() {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Author</span>
+            <span {...stylex.props(styles.label)}>{t('author', 'Author')}</span>
             <input
               data-create-channel-input
               name='author'
@@ -67,7 +69,7 @@ export function CreateChannelForm() {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Channel URL</span>
+            <span {...stylex.props(styles.label)}>{t('channelUrl', 'Channel URL')}</span>
             <input
               data-create-channel-input
               name='url'
@@ -80,20 +82,20 @@ export function CreateChannelForm() {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Channel address</span>
+            <span {...stylex.props(styles.label)}>{t('channelAddress', 'Channel address')}</span>
             <input
               data-create-channel-input
               name='atAddress'
               type='text'
               maxLength={255}
-              placeholder='@channel'
+              placeholder={t('channel', '@channel')}
               required
               {...stylex.props(styles.input)}
             />
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Card image URL</span>
+            <span {...stylex.props(styles.label)}>{t('cardImageUrl', 'Card image URL')}</span>
             <input
               data-create-channel-input
               name='imageUrl'
@@ -105,7 +107,7 @@ export function CreateChannelForm() {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Top image URL</span>
+            <span {...stylex.props(styles.label)}>{t('topImageUrl', 'Top image URL')}</span>
             <input
               data-create-channel-input
               name='topImageUrl'
@@ -117,7 +119,7 @@ export function CreateChannelForm() {
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Country</span>
+            <span {...stylex.props(styles.label)}>{t('country', 'Country')}</span>
             <select
               data-create-channel-input
               name='country'
@@ -126,18 +128,18 @@ export function CreateChannelForm() {
               {...stylex.props(styles.input, styles.select)}
             >
               <option value='' disabled>
-                Select a country
+                {t('selectACountry', 'Select a country')}
               </option>
               {countries.map((country) => (
                 <option key={country} value={country}>
-                  {country}
+                  {t(country, country)}
                 </option>
               ))}
             </select>
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Language</span>
+            <span {...stylex.props(styles.label)}>{t('language', 'Language')}</span>
             <select
               data-create-channel-input
               name='language'
@@ -145,15 +147,15 @@ export function CreateChannelForm() {
               required
               {...stylex.props(styles.input, styles.select)}
             >
-              <option value='silent'>Silent / no spoken language</option>
-              <option value='english'>English</option>
-              <option value='russian'>Russian</option>
-              <option value='ukrainian'>Ukrainian</option>
+              <option value='silent'>{t('silentNoSpokenLanguage', 'Silent / no spoken language')}</option>
+              <option value='english'>{t('english', 'English')}</option>
+              <option value='russian'>{t('russian', 'Russian')}</option>
+              <option value='ukrainian'>{t('ukrainian', 'Ukrainian')}</option>
             </select>
           </label>
 
           <label {...stylex.props(styles.field)}>
-            <span {...stylex.props(styles.label)}>Channel creation date</span>
+            <span {...stylex.props(styles.label)}>{t('channelCreationDate', 'Channel creation date')}</span>
             <input
               data-create-channel-input
               name='createdAt'
@@ -168,7 +170,7 @@ export function CreateChannelForm() {
             data-create-channel-pricing
             {...stylex.props(styles.fieldset)}
           >
-            <legend {...stylex.props(styles.label)}>Pricing options</legend>
+            <legend {...stylex.props(styles.label)}>{t('pricingOptions', 'Pricing options')}</legend>
             <div {...stylex.props(styles.prices)}>
               <label {...stylex.props(styles.checkOption)}>
                 <input
@@ -177,21 +179,21 @@ export function CreateChannelForm() {
                   value='free'
                   defaultChecked
                 />
-                <span>Free</span>
+                <span>{t('free', 'Free')}</span>
               </label>
               <label {...stylex.props(styles.checkOption)}>
                 <input type='checkbox' name='price' value='membership' />
-                <span>Membership</span>
+                <span>{t('membership', 'Membership')}</span>
               </label>
               <label {...stylex.props(styles.checkOption)}>
                 <input type='checkbox' name='price' value='donation' />
-                <span>Donation</span>
+                <span>{t('donation', 'Donation')}</span>
               </label>
             </div>
           </fieldset>
 
           <label {...stylex.props(styles.field, styles.fullWidth)}>
-            <span {...stylex.props(styles.label)}>Description</span>
+            <span {...stylex.props(styles.label)}>{t('description', 'Description')}</span>
             <textarea
               data-create-channel-input
               name='description'
@@ -204,14 +206,14 @@ export function CreateChannelForm() {
 
         <div {...stylex.props(styles.actions)}>
           <Link href='/admin' {...stylex.props(styles.cancel)}>
-            Cancel
+            {t('cancel', 'Cancel')}
           </Link>
           <button
             type='submit'
             disabled={isPending}
             {...stylex.props(styles.submit)}
           >
-            {isPending ? 'Creating…' : 'Create channel'}
+            {isPending ? t('creating', 'Creating…') : t('createChannel', 'Create channel')}
           </button>
         </div>
       </form>

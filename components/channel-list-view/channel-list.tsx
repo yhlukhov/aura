@@ -13,6 +13,7 @@ import {
   useObserveLoadNextPage,
   useSyncChannelQuery,
 } from './channel-list-hooks'
+import { useTranslation } from 'react-i18next'
 
 interface Props {
   initialPage: ChannelPage
@@ -27,6 +28,7 @@ export function ChannelList({
   countryOptions,
   languageOptions,
 }: Props) {
+  const { t } = useTranslation()
   const language = useAtomValue(languageAtom)
   const country = useAtomValue(countryAtom)
   const [visibleChannels, setVisibleChannels] = useState(initialPage.channels)
@@ -124,20 +126,20 @@ export function ChannelList({
       />
       {(isLoading || !filtersHydrated) && (
         <p aria-live="polite" {...stylex.props(styles.status)}>
-          Loading channels…
+          {t('loadingChannels', 'Loading channels…')}
         </p>
       )}
       {loadError && (
         <div {...stylex.props(styles.errorContainer)}>
           <p role="alert" {...stylex.props(styles.error)}>
-            {loadError}
+            {t(loadError, 'Unable to load channels. Please try again.')}
           </p>
           <button
             type="button"
             onClick={() => void fetchPage(cursor, cursor !== null)}
             {...stylex.props(styles.retry)}
           >
-            Retry
+            {t('retry', 'Retry')}
           </button>
         </div>
       )}

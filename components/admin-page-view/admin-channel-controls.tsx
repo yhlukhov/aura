@@ -1,12 +1,14 @@
 import Link from 'next/link'
 import stylex from '@stylexjs/stylex'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
+import { useTranslation } from 'react-i18next'
 
 export function AdminChannelControls() {
+  const { t } = useTranslation()
   return (
     <section {...stylex.props(styles.section)}>
       <Link href='/admin/new-channel' {...stylex.props(styles.link)}>
-        New channel
+        {t('newChannel', 'New channel')}
       </Link>
     </section>
   )

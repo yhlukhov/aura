@@ -9,6 +9,7 @@ import { colors } from '@/components/channel-list-view/tokens.stylex'
 import { Channel } from '@/db/schema'
 import { AdminChannelList } from './admin-channel-list'
 import { breadcrumb } from './breadcrumb.stylex'
+import { useTranslation } from 'react-i18next'
 
 type ErrorType = {
   code?: string | undefined
@@ -18,6 +19,7 @@ type ErrorType = {
 }
 
 export function AdminPageView({channels}: {channels: Channel[]}) {
+  const { t } = useTranslation()
   const router = useRouter()
   const [error, setError] = useState<ErrorType | null>(null)
 
@@ -35,12 +37,12 @@ export function AdminPageView({channels}: {channels: Channel[]}) {
       <header {...stylex.props(styles.header)}>
         <p {...stylex.props(styles.eyebrow)}>
           <Link href='/' {...stylex.props(breadcrumb.link)}>
-            AURA
+            {t('aura3', 'AURA')}
           </Link>
         </p>
-        <h1 {...stylex.props(styles.title)}>Admin Page</h1>
+        <h1 {...stylex.props(styles.title)}>{t('adminPage', 'Admin Page')}</h1>
         <p {...stylex.props(styles.intro)}>
-          Manage your channels and keep your community connected.
+          {t('manageYourChannelsAndKeepYourCommunity', 'Manage your channels and keep your community connected.')}
         </p>
       </header>
       <div {...stylex.props(styles.logout)}>
@@ -50,11 +52,11 @@ export function AdminPageView({channels}: {channels: Channel[]}) {
           {...stylex.props(styles.logoutUrl)}
           onClick={handleSignOut}
         >
-          Sign Out
+          {t('signOut', 'Sign Out')}
         </button>
         {error && (
           <div role="alert" {...stylex.props(styles.error)}>
-            {error.message ?? 'Failed to sign out'}
+            {t('failedToSignOut', 'Failed to sign out')}
           </div>
         )}
       </div>

@@ -4,6 +4,7 @@ import type { Video } from '@/db/schema'
 import { ChannelVideoItem } from './channel-video-item'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
 import { channelActionButton } from '@/components/channel-view/channel-action-button.stylex'
+import { useTranslation } from 'react-i18next'
 
 export function ChannelVideoList({
   channelId,
@@ -14,25 +15,26 @@ export function ChannelVideoList({
   videos: Video[]
   showAddVideo?: boolean
 }) {
+  const { t } = useTranslation()
   return (
     <section aria-labelledby="for-you-heading" {...stylex.props(styles.section)}>
       <div {...stylex.props(styles.headingRow)}>
         <div>
-          <p {...stylex.props(styles.eyebrow)}>A little inspiration</p>
+          <p {...stylex.props(styles.eyebrow)}>{t('aLittleInspiration', 'A little inspiration')}</p>
           <h2 id="for-you-heading" {...stylex.props(styles.heading)}>
-            For You
+            {t('forYou', 'For You')}
           </h2>
         </div>
         <div {...stylex.props(styles.countActions)}>
           <span {...stylex.props(styles.count)}>
-            {videos.length} {videos.length === 1 ? 'video' : 'videos'}
+            {videos.length} {videos.length === 1 ? t('video', 'video') : t('videos', 'videos')}
           </span>
           {showAddVideo && (
             <Link
               href={`/admin/channel/${channelId}/add-video`}
               {...stylex.props(channelActionButton.root)}
             >
-              Add video
+              {t('addVideo', 'Add video')}
             </Link>
           )}
         </div>
@@ -46,7 +48,7 @@ export function ChannelVideoList({
         </div>
       ) : (
         <p {...stylex.props(styles.empty)}>
-          Videos from this channel will appear here.
+          {t('videosFromThisChannelWillAppearHere', 'Videos from this channel will appear here.')}
         </p>
       )}
     </section>

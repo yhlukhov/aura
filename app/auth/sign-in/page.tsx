@@ -7,6 +7,7 @@ import { FcGoogle } from 'react-icons/fc'
 import { Header } from '@/components/channel-list-view/header'
 import { Stars } from '@/components/channel-list-view/stars'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
+import { useTranslation } from 'react-i18next'
 
 type LoginError = {
   code?: string | undefined
@@ -16,6 +17,7 @@ type LoginError = {
 } | null
 
 export default function SignInForm() {
+  const { t } = useTranslation()
   const [error, setError] = useState<LoginError>(null)
 
   async function signInWithGoogle() {
@@ -38,10 +40,10 @@ export default function SignInForm() {
           {...stylex.props(styles.card)}
         >
           <h2 {...stylex.props(styles.title)} id='sign-in-title'>
-            Sign in
+            {t('signIn', 'Sign in')}
           </h2>
           <p {...stylex.props(styles.description)}>
-            Use your Google account to continue to Aura Space.
+            {t('useYourGoogleAccountToContinueToAura', 'Use your Google account to continue to Aura Space.')}
           </p>
           <button
             type='button'
@@ -49,11 +51,11 @@ export default function SignInForm() {
             {...stylex.props(styles.googleButton)}
           >
             <FcGoogle aria-hidden='true' {...stylex.props(styles.googleIcon)} />
-            <span>Sign In with Google</span>
+            <span>{t('signInWithGoogle', 'Sign In with Google')}</span>
           </button>
           {error && (
             <p role='alert' {...stylex.props(styles.error)}>
-              {error.message ?? 'Failed to sign in. Try again'}
+              {t('failedToSignInTryAgain', 'Failed to sign in. Try again')}
             </p>
           )}
         </section>

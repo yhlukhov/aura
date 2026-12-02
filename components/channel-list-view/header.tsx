@@ -1,15 +1,17 @@
 import stylex from '@stylexjs/stylex'
 import { colors } from './tokens.stylex'
+import { useTranslation } from 'react-i18next'
 
 export function Header() {
+  const { t } = useTranslation()
   return (
     <header {...stylex.props(styles.header)}>
-      <h1 {...stylex.props(styles.title)}>Aura Space</h1>
+      <h1 {...stylex.props(styles.title)}>{t('auraSpace2', 'Aura Space')}</h1>
       <h2 {...stylex.props(styles.subtitle)}>
-        Простір духовних практик та медитацій
+        {t('key2', 'A space for spiritual practices and meditation')}
       </h2>
       <h3 {...stylex.props(styles.tagline)}>
-        A Journey of Self-Awareness and Spiritual Growth
+        {t('aJourneyOfSelfawarenessAndSpiritual', 'A Journey of Self-Awareness and Spiritual Growth')}
       </h3>
     </header>
   )
