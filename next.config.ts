@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     remotePatterns: [
+      new URL('https://yt3.ggpht.com/**'),
       new URL('https://yt3.googleusercontent.com/**'),
       new URL('https://encrypted-tbn**.gstatic.com/**'),
     ],
