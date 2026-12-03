@@ -23,6 +23,7 @@ export const countryEnum = pgEnum('channel_country', [
   'Germany',
   'India',
   'Indonesia',
+  'Ireland',
   'Norway',
   'Russia',
   'Spain',
