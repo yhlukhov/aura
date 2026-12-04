@@ -212,6 +212,7 @@ const styles = stylex.create({
       outline: '2px solid',
       outlineColor: colors.gold,
       outlineOffset: '3px',
+      borderRadius: '2px',
     },
   },
   arrow: {
