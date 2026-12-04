@@ -45,7 +45,7 @@ export const metadata: Metadata = {
       {
         url: '/social.jpg',
         width: 1024,
-        height: 576,
+        height: 601,
         alt: 'AURA meditation and spiritual practice space',
         type: 'image/jpeg',
       },
