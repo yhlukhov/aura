@@ -8,6 +8,8 @@ import type { ChannelPage } from '@/actions/channelActions'
 import { colors } from './tokens.stylex'
 import { ChannelItem } from './channel-item'
 import { ChannelFilters } from './channel-filters'
+import { LoaderIcon } from '@/components/common/loader-icon'
+import { ErrorContainer } from '@/components/common/error-container'
 import {
   useFetchPage,
   useObserveLoadNextPage,
@@ -125,23 +127,13 @@ export function ChannelList({
         {...stylex.props(styles.sentinel)}
       />
       {(isLoading || !filtersHydrated) && (
-        <p aria-live="polite" {...stylex.props(styles.status)}>
-          {t('loadingChannels', 'Loading channels…')}
-        </p>
+        <LoaderIcon />
       )}
       {loadError && (
-        <div {...stylex.props(styles.errorContainer)}>
-          <p role="alert" {...stylex.props(styles.error)}>
-            {t(loadError, 'Unable to load channels. Please try again.')}
-          </p>
-          <button
-            type="button"
-            onClick={() => void fetchPage(cursor, cursor !== null)}
-            {...stylex.props(styles.retry)}
-          >
-            {t('retry', 'Retry')}
-          </button>
-        </div>
+        <ErrorContainer
+          errorKey={loadError}
+          onRetry={() => void fetchPage(cursor, cursor !== null)}
+        />
       )}
     </section>
   )
@@ -182,38 +174,8 @@ const styles = stylex.create({
     gap: 'clamp(24px, 2.5vw, 40px)',
     width: 'min(100%, 1400px)',
   },
-  error: {
-    margin: 0,
-    color: colors.darkPink,
-    fontSize: '14px',
-    textAlign: 'center',
-  },
   sentinel: {
     width: '100%',
     height: '1px',
-  },
-  status: {
-    marginBlock: '14px 0',
-    color: colors.mutedPlum,
-    fontSize: '14px',
-    textAlign: 'center',
-  },
-  errorContainer: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-    gap: '10px',
-    marginBlock: '14px 0',
-  },
-  retry: {
-    border: '1px solid',
-    borderColor: colors.warmBronze,
-    borderRadius: '6px',
-    padding: '4px 10px',
-    color: colors.darkPink,
-    backgroundColor: 'transparent',
-    font: 'inherit',
-    cursor: 'pointer',
   },
 })
