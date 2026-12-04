@@ -206,7 +206,8 @@ const styles = stylex.create({
     overflow: 'hidden',
     borderRadius: '24px',
     backgroundColor: colors.greenLight,
-    boxShadow: '0 12px 40px rgba(11, 61, 92, 0.14)',
+    boxShadow:
+      '0 24px 52px -16px rgba(11, 61, 92, 0.44), 0 10px 24px -8px rgba(73, 52, 95, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.72), inset 0 -4px 10px rgba(11, 61, 92, 0.22)',
   },
   coverImage: {
     objectFit: 'cover',
@@ -249,7 +250,8 @@ const styles = stylex.create({
     borderRadius: '50%',
     border: '3px solid #fbbf24',
     backgroundColor: colors.greenLight,
-    boxShadow: '0 8px 28px rgba(11, 61, 92, 0.16)',
+    boxShadow:
+      '0 20px 36px -10px rgba(11, 61, 92, 0.5), 0 8px 18px -6px rgba(73, 52, 95, 0.36), 0 0 0 4px rgba(255, 255, 255, 0.75), inset 0 2px 5px rgba(255, 255, 255, 0.72), inset 0 -4px 8px rgba(11, 61, 92, 0.28)',
     '@media (max-width: 700px)': {
       width: '104px',
       height: '104px',

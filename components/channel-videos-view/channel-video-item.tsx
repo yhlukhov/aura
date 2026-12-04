@@ -112,7 +112,8 @@ const styles = stylex.create({
     overflow: 'hidden',
     borderRadius: '13px',
     backgroundColor: colors.greenLight,
-    boxShadow: '0 10px 24px rgba(11, 61, 92, 0.14)',
+    boxShadow:
+      '0 18px 34px -12px rgba(11, 61, 92, 0.42), 0 7px 14px -6px rgba(73, 52, 95, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -3px 8px rgba(11, 61, 92, 0.22)',
     isolation: 'isolate',
     ':focus-visible': {
       outline: '3px solid #fbbf24',
@@ -120,7 +121,8 @@ const styles = stylex.create({
     },
     '@media (hover: hover) and (pointer: fine)': {
       ':hover': {
-        boxShadow: '0 14px 32px rgba(11, 61, 92, 0.2)',
+        boxShadow:
+          '0 24px 42px -12px rgba(11, 61, 92, 0.52), 0 10px 20px -7px rgba(73, 52, 95, 0.38), 0 0 18px rgba(251, 191, 36, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.75)',
         transform: 'translateY(-3px)',
       },
     },

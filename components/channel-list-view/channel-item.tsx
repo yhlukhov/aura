@@ -53,7 +53,8 @@ const styles = stylex.create({
     minHeight: '350px',
     marginTop: '14px',
     borderRadius: '28px',
-    backgroundColor: colors.white,
+    backgroundImage:
+      'linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(250, 245, 239, 0.98))',
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: {
@@ -72,16 +73,16 @@ const styles = stylex.create({
     transform: {
       default: 'scale(1)',
       '@media (hover: hover) and (pointer: fine)': {
-        ':hover': 'scale(1.05)',
+        ':hover': 'translateY(-5px) scale(1.035)',
       },
       '@media (prefers-reduced-motion: reduce)': 'none',
     },
     boxShadow: {
       default:
-        '0 12px 32px -18px rgba(73, 52, 95, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.55)',
+        '0 18px 34px -18px rgba(46, 34, 62, 0.48), 0 7px 14px -9px rgba(73, 52, 95, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(137, 91, 45, 0.08)',
       '@media (hover: hover) and (pointer: fine)': {
         ':hover':
-          '0 20px 48px -16px rgba(73, 52, 95, 0.45), 0 0 28px rgba(251, 191, 36, 0.3)',
+          '0 28px 54px -18px rgba(46, 34, 62, 0.56), 0 12px 22px -10px rgba(73, 52, 95, 0.34), 0 0 28px rgba(251, 191, 36, 0.26), inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -2px 0 rgba(137, 91, 45, 0.1)',
       },
     },
     transitionProperty: 'transform, box-shadow, border-color',
@@ -99,21 +100,22 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: 'rgba(207, 182, 142, 0.5)',
     pointerEvents: 'none',
-    boxShadow: '0 -2px 8px rgba(73, 52, 95, 0.06)',
+    boxShadow:
+      '0 -3px 9px rgba(73, 52, 95, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
   },
   stackNear: {
     top: '-7px',
     insetInline: '12px',
     zIndex: -1,
-    backgroundColor: '#f5ede3',
-    opacity: 0.7,
+    backgroundImage: 'linear-gradient(180deg, #fffaf1, #eadfce)',
+    opacity: 0.9,
   },
   stackFar: {
     top: '-13px',
     insetInline: '24px',
     zIndex: -2,
-    backgroundColor: '#e9dfea',
-    opacity: 0.6,
+    backgroundImage: 'linear-gradient(180deg, #f8f2f7, #d9cbd9)',
+    opacity: 0.8,
   },
   imageWrapper: {
     position: 'relative',
