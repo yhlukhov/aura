@@ -3,10 +3,14 @@ import { colors } from './tokens.stylex'
 import { useTranslation } from 'react-i18next'
 
 export function Header() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isEnglish = i18n.resolvedLanguage?.split('-')[0] === 'en'
+
   return (
     <header {...stylex.props(styles.header)}>
-      <h1 {...stylex.props(styles.title)}>{t('auraSpace2', 'Aura Space')}</h1>
+      <h1 {...stylex.props(styles.title, isEnglish && styles.titleEnglish)}>
+        {t('auraSpace2', 'Aura Space')}
+      </h1>
       <h2 {...stylex.props(styles.subtitle)}>
         {t('key2', 'A space for spiritual practices and meditation')}
       </h2>
@@ -55,6 +59,10 @@ const styles = stylex.create({
     '@media (prefers-reduced-motion: reduce)': {
       animationName: 'none',
     },
+  },
+  titleEnglish: {
+    fontFamily: 'var(--font-petrona-light), serif',
+    fontWeight: 300,
   },
   subtitle: {
     fontSize: 'clamp(19px, 2.4vw, 26px)',

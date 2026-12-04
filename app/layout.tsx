@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { Cormorant_Garamond, Lora, Playfair_Display } from 'next/font/google'
+import { Cormorant_Garamond, Lora, Petrona, Playfair_Display } from 'next/font/google'
 import { Providers } from '@/components/providers'
 import { getLocationFromAcceptLanguage } from '@/lib/store/utils'
 import './globals.css'
@@ -24,6 +24,13 @@ const spiritualClassic = Lora({
   variable: '--font-spiritual-classic',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
+  display: 'swap',
+})
+
+const petronaLight = Petrona({
+  variable: '--font-petrona-light',
+  subsets: ['latin'],
+  weight: '300',
   display: 'swap',
 })
 
@@ -70,7 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang={initialLocale === 'ua' ? 'uk' : initialLocale}
-      className={`${spiritualDisplay.variable} ${spiritualItalic.variable} ${spiritualClassic.variable}`}
+      className={`${spiritualDisplay.variable} ${spiritualItalic.variable} ${spiritualClassic.variable} ${petronaLight.variable}`}
     >
       <body>
         <Providers initialLocale={initialLocale}>{children}</Providers>
