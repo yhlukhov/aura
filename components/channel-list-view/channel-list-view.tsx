@@ -54,7 +54,6 @@ const styles = stylex.create({
     backgroundAttachment: 'fixed',
     '@media (max-width: 700px)': {
       backgroundPosition: 'center center',
-      backgroundAttachment: 'scroll',
     },
     color: colors.ink,
     paddingBlockStart: 'clamp(24px, 4vw, 48px)',

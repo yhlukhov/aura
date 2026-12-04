@@ -108,7 +108,6 @@ const styles = stylex.create({
     backgroundAttachment: 'fixed',
     '@media (max-width: 700px)': {
       backgroundPosition: 'center center',
-      backgroundAttachment: 'scroll',
     },
     color: colors.ink,
     fontFamily: 'Arial, Helvetica, sans-serif',

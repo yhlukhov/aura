@@ -7,7 +7,7 @@ import { colors } from '@/components/channel-list-view/tokens.stylex'
 export function LoaderIcon() {
   return (
     <div role='status' aria-live='polite' {...stylex.props(styles.status)}>
-      <AnimatedLoaderIcon size={24} duration={2} color='#f59e0b' />
+      <AnimatedLoaderIcon size={32} duration={2} color='#f59e0b' />
     </div>
   )
 }
