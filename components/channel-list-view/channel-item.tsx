@@ -130,7 +130,7 @@ const styles = stylex.create({
     transform: {
       default: 'translateY(8px) scale(1)',
       '@media (hover: hover) and (pointer: fine)': {
-        ':hover': 'translateY(10px) scale(1.05)',
+        ':hover': 'translateY(10px) scale(1.02)',
       },
     },
     transitionProperty: 'transform',

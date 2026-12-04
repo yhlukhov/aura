@@ -17,6 +17,7 @@ export function createI18n(locale: SiteLocale) {
   const i18n = createInstance()
 
   void i18n.use(initReactI18next).init({
+    initAsync: false,
     returnEmptyString: false, // an empty translation falls back (the default since i18next 27)
     supportedLngs: ['en', 'ru', 'ua'],
     lng: locale,
