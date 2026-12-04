@@ -47,6 +47,7 @@ export function ChannelView({
 
   return (
     <main {...stylex.props(styles.root)}>
+      <div aria-hidden='true' {...stylex.props(styles.background)} />
       <div {...stylex.props(styles.content)}>
         {isSiteAdmin ? (
           <nav aria-label={t('breadcrumb', 'Breadcrumb')} {...stylex.props(styles.breadcrumbNav)}>
@@ -86,6 +87,7 @@ const NoChannelFound = ({ message }: { message: string }) => {
   const { t } = useTranslation()
   return (
   <main {...stylex.props(styles.root)}>
+    <div aria-hidden='true' {...stylex.props(styles.background)} />
     <div {...stylex.props(styles.content)}>
       <Link href='/' {...stylex.props(styles.breadcrumb)}>
         {t('auraSpace', 'AURA SPACE')}
@@ -98,21 +100,31 @@ const NoChannelFound = ({ message }: { message: string }) => {
 
 const styles = stylex.create({
   root: {
+    position: 'relative',
+    isolation: 'isolate',
     minHeight: '100vh',
     width: '100%',
+    backgroundColor: colors.skyLight,
+    color: colors.ink,
+    fontFamily: 'Arial, Helvetica, sans-serif',
+  },
+  background: {
+    position: 'fixed',
+    inset: 0,
+    zIndex: -1,
+    pointerEvents: 'none',
     backgroundColor: colors.skyLight,
     backgroundImage: "url('/channel-view-bg.jpg')",
     backgroundSize: 'cover',
     backgroundPosition: 'center 62%',
     backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed',
     '@media (max-width: 700px)': {
       backgroundPosition: 'center center',
     },
-    color: colors.ink,
-    fontFamily: 'Arial, Helvetica, sans-serif',
   },
   content: {
+    position: 'relative',
+    zIndex: 1,
     width: '100%',
     maxWidth: '1480px',
     marginInline: 'auto',
