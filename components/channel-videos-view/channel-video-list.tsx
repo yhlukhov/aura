@@ -9,11 +9,11 @@ import { useTranslation } from 'react-i18next'
 export function ChannelVideoList({
   channelId,
   videos,
-  showAddVideo = false,
+  isSiteAdmin = false,
 }: {
   channelId: number
   videos: Video[]
-  showAddVideo?: boolean
+  isSiteAdmin?: boolean
 }) {
   const { t } = useTranslation()
   return (
@@ -29,7 +29,7 @@ export function ChannelVideoList({
           <span {...stylex.props(styles.count)}>
             {videos.length} {videos.length === 1 ? t('video', 'video') : t('videos', 'videos')}
           </span>
-          {showAddVideo && (
+          {isSiteAdmin && (
             <Link
               href={`/admin/channel/${channelId}/add-video`}
               {...stylex.props(channelActionButton.root)}

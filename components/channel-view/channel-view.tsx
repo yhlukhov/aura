@@ -18,13 +18,13 @@ export function ChannelView({
   emptyMessage,
   emptyMessageKey = 'channelNotFound',
   editHref,
-  showAddVideo = false,
+  isSiteAdmin = false,
 }: {
   channel: ChannelWithContent | undefined
   emptyMessage?: string
   emptyMessageKey?: string
   editHref?: string
-  showAddVideo?: boolean
+  isSiteAdmin?: boolean
 }) {
   const { t } = useTranslation()
   if (!channel) {
@@ -48,7 +48,7 @@ export function ChannelView({
   return (
     <main {...stylex.props(styles.root)}>
       <div {...stylex.props(styles.content)}>
-        {showAddVideo ? (
+        {isSiteAdmin ? (
           <nav aria-label={t('breadcrumb', 'Breadcrumb')} {...stylex.props(styles.breadcrumbNav)}>
             <Link href='/' {...stylex.props(styles.breadcrumb)}>
               {t('aura2', 'Aura')}
@@ -75,7 +75,7 @@ export function ChannelView({
         <ChannelVideoList
           channelId={channel.id}
           videos={videos}
-          showAddVideo={showAddVideo}
+          isSiteAdmin={isSiteAdmin}
         />
       </div>
     </main>
