@@ -1,9 +1,5 @@
 export type SiteLocale = 'en' | 'ru' | 'ua'
 
-export function isSiteLocale(value: string | null | undefined): value is SiteLocale {
-  return value === 'en' || value === 'ru' || value === 'ua'
-}
-
 export function getLocationFromAcceptLanguage(
   acceptLanguage: string | null,
 ): SiteLocale | null {

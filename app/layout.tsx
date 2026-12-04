@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { cookies, headers } from 'next/headers'
+import { headers } from 'next/headers'
 import { Cormorant_Garamond, Lora, Playfair_Display } from 'next/font/google'
 import { Providers } from '@/components/providers'
-import { getLocationFromAcceptLanguage, isSiteLocale } from '@/lib/store/utils'
+import { getLocationFromAcceptLanguage } from '@/lib/store/utils'
 import './globals.css'
 
 const spiritualDisplay = Cormorant_Garamond({
@@ -63,12 +63,9 @@ export const metadata: Metadata = {
 export const instant = false
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const cookieStore = await cookies()
   const requestHeaders = await headers()
-  const storedLocale = cookieStore.get('aura-location')?.value
   const initialLocale =
-    getLocationFromAcceptLanguage(requestHeaders.get('accept-language')) ??
-    (isSiteLocale(storedLocale) ? storedLocale : 'en')
+    getLocationFromAcceptLanguage(requestHeaders.get('accept-language')) ?? 'en'
 
   return (
     <html
