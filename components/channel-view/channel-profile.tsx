@@ -240,8 +240,9 @@ const styles = stylex.create({
       gridTemplateColumns: '1fr',
       justifyItems: 'center',
       rowGap: '16px',
-      marginBlockStart: '-42px',
+      marginBlockStart: '-55px',
       paddingBlockStart: '0',
+      opacity: 0.95,
     },
   },
   avatar: {
