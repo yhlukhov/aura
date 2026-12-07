@@ -60,21 +60,27 @@ export function ChannelView({
               {...stylex.props(
                 styles.breadcrumb,
                 isEnglish && styles.breadcrumbEnglish,
+                styles.breadcrumbLink,
               )}
             >
               {t('aura2', 'Aura')}
             </Link>
             <span
               aria-hidden='true'
-              {...stylex.props(styles.breadcrumbSeparator)}
+              {...stylex.props(
+                styles.breadcrumb,
+                isEnglish && styles.breadcrumbEnglish,
+                styles.breadcrumbSeparator,
+              )}
             >
-              ·
+              -
             </span>
             <Link
               href='/admin'
               {...stylex.props(
                 styles.breadcrumb,
                 isEnglish && styles.breadcrumbEnglish,
+                styles.breadcrumbLink,
               )}
             >
               {t('admin', 'Admin')}
@@ -87,6 +93,7 @@ export function ChannelView({
               {...stylex.props(
                 styles.breadcrumb,
                 isEnglish && styles.breadcrumbEnglish,
+                styles.breadcrumbLink,
               )}
             >
               {t('auraSpace', 'AURA SPACE')}
@@ -120,6 +127,7 @@ const NoChannelFound = ({ message }: { message: string }) => {
           {...stylex.props(
             styles.breadcrumb,
             isEnglish && styles.breadcrumbEnglish,
+            styles.breadcrumbLink,
           )}
         >
           {t('auraSpace', 'AURA SPACE')}
@@ -131,8 +139,9 @@ const NoChannelFound = ({ message }: { message: string }) => {
 }
 
 const goldShimmer = stylex.keyframes({
-  '0%': { backgroundPosition: '100% 50%' },
-  '100%': { backgroundPosition: '-100% 50%' },
+  '0%': { backgroundPosition: '100% 50%, 50% 100%' },
+  '85.714%': { backgroundPosition: '0% 50%, 50% 100%' },
+  '100%': { backgroundPosition: '0% 50%, 50% 100%' },
 })
 
 const styles = stylex.create({
@@ -179,10 +188,6 @@ const styles = stylex.create({
   breadcrumbSeparator: {
     display: 'inline-flex',
     alignItems: 'center',
-    color: colors.warmBronze,
-    fontSize: '14px',
-    fontWeight: 700,
-    lineHeight: 1,
   },
   breadcrumbCenter: {
     display: 'flex',
@@ -201,16 +206,18 @@ const styles = stylex.create({
     lineHeight: 1.05,
     textTransform: 'uppercase',
     backgroundImage:
-      'linear-gradient(100deg, #b45309 0%, #d97706 22%, #fbbf24 42%, #fff7cc 50%, #fbbf24 58%, #d97706 78%, #b45309 100%)',
-    backgroundSize: '220% 100%',
-    backgroundClip: 'text',
-    WebkitBackgroundClip: 'text',
+      'linear-gradient(100deg, #b45309 0%, #d97706 22%, #fbbf24 42%, #fff7cc 50%, #fbbf24 58%, #d97706 78%, #b45309 100%), linear-gradient(rgba(217, 119, 6, 0.6), rgba(217, 119, 6, 0.6))',
+    backgroundRepeat: 'no-repeat, no-repeat',
+    backgroundPosition: '100% 50%, 50% 100%',
+    backgroundSize: '220% 100%, 0% 2px',
+    backgroundClip: 'text, border-box',
+    WebkitBackgroundClip: 'text, border-box',
     color: 'transparent',
     WebkitTextFillColor: 'transparent',
     filter:
       'drop-shadow(0 2px 0 rgba(255, 255, 255, 0.75)) drop-shadow(0 0 14px rgba(251, 191, 36, 0.55))',
     animationName: goldShimmer,
-    animationDuration: '6s',
+    animationDuration: '7s',
     animationTimingFunction: 'linear',
     animationIterationCount: 'infinite',
     '@media (prefers-reduced-motion: reduce)': {
@@ -224,6 +231,17 @@ const styles = stylex.create({
       outline: '2px solid',
       outlineColor: colors.gold,
       outlineOffset: '3px',
+    },
+  },
+  breadcrumbLink: {
+    transitionProperty: 'background-size',
+    transitionDuration: '300ms',
+    transitionTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': {
+      transitionDuration: '0ms',
+    },
+    ':hover': {
+      backgroundSize: '220% 100%, 100% 2px',
     },
   },
   breadcrumbEnglish: {
