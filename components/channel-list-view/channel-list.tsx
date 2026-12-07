@@ -8,6 +8,8 @@ import type { ChannelPage } from '@/actions/channelActions'
 import { colors } from './tokens.stylex'
 import { ChannelItem } from './channel-item'
 import { ChannelFilters } from './channel-filters'
+import { Footer } from './footer'
+import { ArrowUpIcon } from '@/components/common/arrow-up-icon'
 import { LoaderIcon } from '@/components/common/loader-icon'
 import { ErrorContainer } from '@/components/common/error-container'
 import {
@@ -114,27 +116,34 @@ export function ChannelList({
         languageOptions={languageOptions}
       />
       <div {...stylex.props(styles.flex)}>
-        <div aria-hidden="true" {...stylex.props(styles.backdrop)} />
+        <div aria-hidden='true' {...stylex.props(styles.backdrop)} />
         {filtersHydrated &&
           queryMatchesLoadedChannels &&
           visibleChannels.map((channel) => (
-          <ChannelItem key={channel.id} channel={channel} />
-        ))}
+            <ChannelItem key={channel.id} channel={channel} />
+          ))}
       </div>
       <div
         ref={sentinelRef}
-        aria-hidden="true"
+        aria-hidden='true'
         {...stylex.props(styles.sentinel)}
       />
-      {(isLoading || !filtersHydrated) && (
-        <LoaderIcon />
-      )}
+      {(isLoading || !filtersHydrated) && <LoaderIcon />}
       {loadError && (
         <ErrorContainer
           errorKey={loadError}
           onRetry={() => void fetchPage(cursor, cursor !== null)}
         />
       )}
+      {filtersHydrated &&
+        queryMatchesLoadedChannels &&
+        !isLoading &&
+        !hasMore && (
+          <>
+            <ArrowUpIcon />
+            <Footer />
+          </>
+        )}
     </section>
   )
 }

@@ -19,10 +19,9 @@ export function ChannelListView({
   countryOptions: readonly Channel['country'][]
   languageOptions: readonly Channel['language'][]
 }) {
-
   return (
     <div {...stylex.props(styles.root)}>
-      <div aria-hidden="true" {...stylex.props(styles.background)} />
+      <div aria-hidden='true' {...stylex.props(styles.background)} />
       <Stars />
       <div {...stylex.props(styles.content)}>
         <Header />
