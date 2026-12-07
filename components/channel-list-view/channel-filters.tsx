@@ -199,6 +199,7 @@ const styles = stylex.create({
     backgroundPosition: '50% 100%',
     backgroundSize: '0% 1px',
     font: 'inherit',
+    fontStyle: 'italic',
     cursor: 'pointer',
     transitionProperty: 'background-size, width',
     transitionDuration: {
