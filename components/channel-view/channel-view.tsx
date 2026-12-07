@@ -26,7 +26,8 @@ export function ChannelView({
   editHref?: string
   isSiteAdmin?: boolean
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isEnglish = i18n.resolvedLanguage?.split('-')[0] === 'en'
   if (!channel) {
     return (
       <NoChannelFound
@@ -50,20 +51,44 @@ export function ChannelView({
       <div aria-hidden='true' {...stylex.props(styles.background)} />
       <div {...stylex.props(styles.content)}>
         {isSiteAdmin ? (
-          <nav aria-label={t('breadcrumb', 'Breadcrumb')} {...stylex.props(styles.breadcrumbNav)}>
-            <Link href='/' {...stylex.props(styles.breadcrumb)}>
+          <nav
+            aria-label={t('breadcrumb', 'Breadcrumb')}
+            {...stylex.props(styles.breadcrumbNav)}
+          >
+            <Link
+              href='/'
+              {...stylex.props(
+                styles.breadcrumb,
+                isEnglish && styles.breadcrumbEnglish,
+              )}
+            >
               {t('aura2', 'Aura')}
             </Link>
-            <span aria-hidden='true' {...stylex.props(styles.breadcrumbSeparator)}>
+            <span
+              aria-hidden='true'
+              {...stylex.props(styles.breadcrumbSeparator)}
+            >
               ·
             </span>
-            <Link href='/admin' {...stylex.props(styles.breadcrumb)}>
+            <Link
+              href='/admin'
+              {...stylex.props(
+                styles.breadcrumb,
+                isEnglish && styles.breadcrumbEnglish,
+              )}
+            >
               {t('admin', 'Admin')}
             </Link>
           </nav>
         ) : (
           <div {...stylex.props(styles.breadcrumbCenter)}>
-            <Link href='/' {...stylex.props(styles.breadcrumb)}>
+            <Link
+              href='/'
+              {...stylex.props(
+                styles.breadcrumb,
+                isEnglish && styles.breadcrumbEnglish,
+              )}
+            >
               {t('auraSpace', 'AURA SPACE')}
             </Link>
           </div>
@@ -84,19 +109,31 @@ export function ChannelView({
 }
 
 const NoChannelFound = ({ message }: { message: string }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isEnglish = i18n.resolvedLanguage?.split('-')[0] === 'en'
   return (
-  <main {...stylex.props(styles.root)}>
-    <div aria-hidden='true' {...stylex.props(styles.background)} />
-    <div {...stylex.props(styles.content)}>
-      <Link href='/' {...stylex.props(styles.breadcrumb)}>
-        {t('auraSpace', 'AURA SPACE')}
-      </Link>
-      <p {...stylex.props(styles.notFound)}>{message}</p>
-    </div>
-  </main>
-)
+    <main {...stylex.props(styles.root)}>
+      <div aria-hidden='true' {...stylex.props(styles.background)} />
+      <div {...stylex.props(styles.content)}>
+        <Link
+          href='/'
+          {...stylex.props(
+            styles.breadcrumb,
+            isEnglish && styles.breadcrumbEnglish,
+          )}
+        >
+          {t('auraSpace', 'AURA SPACE')}
+        </Link>
+        <p {...stylex.props(styles.notFound)}>{message}</p>
+      </div>
+    </main>
+  )
 }
+
+const goldShimmer = stylex.keyframes({
+  '0%': { backgroundPosition: '100% 50%' },
+  '100%': { backgroundPosition: '-100% 50%' },
+})
 
 const styles = stylex.create({
   root: {
@@ -154,34 +191,44 @@ const styles = stylex.create({
   },
   breadcrumb: {
     display: 'inline-block',
-    lineHeight: 1,
-    paddingBottom: '1px',
-    marginBlock: '8px',
+    marginBlockStart: '8px',
+    marginBlockEnd: '18px',
     textAlign: 'center',
-    backgroundImage: 'linear-gradient(currentColor, currentColor)',
-    backgroundRepeat: 'no-repeat',
-    backgroundPosition: '50% 100%',
-    backgroundSize: '0% 2px',
-    transitionProperty: 'color, background-size',
-    transitionDuration: {
-      default: '180ms',
-      '@media (prefers-reduced-motion: reduce)': '0ms',
-    },
-    transitionTimingFunction: 'ease-out',
-    color: colors.warmBronze,
-    fontSize: '14px',
-    fontWeight: 700,
-    letterSpacing: '0.12em',
+    fontSize: 'clamp(14px, 2vw, 28px)',
+    fontFamily: 'var(--font-spiritual-display), serif',
+    fontWeight: 600,
+    letterSpacing: '-0.025em',
+    lineHeight: 1.05,
     textTransform: 'uppercase',
+    backgroundImage:
+      'linear-gradient(100deg, #b45309 0%, #d97706 22%, #fbbf24 42%, #fff7cc 50%, #fbbf24 58%, #d97706 78%, #b45309 100%)',
+    backgroundSize: '220% 100%',
+    backgroundClip: 'text',
+    WebkitBackgroundClip: 'text',
+    color: 'transparent',
+    WebkitTextFillColor: 'transparent',
+    filter:
+      'drop-shadow(0 2px 0 rgba(255, 255, 255, 0.75)) drop-shadow(0 0 14px rgba(251, 191, 36, 0.55))',
+    animationName: goldShimmer,
+    animationDuration: '6s',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+    '@media (prefers-reduced-motion: reduce)': {
+      animationName: 'none',
+    },
     ':hover': {
-      color: colors.darkPink,
-      backgroundSize: '100% 2px',
+      filter:
+        'drop-shadow(0 2px 0 rgba(255, 255, 255, 0.75)) drop-shadow(0 0 18px rgba(251, 191, 36, 0.72))',
     },
     ':focus-visible': {
       outline: '2px solid',
       outlineColor: colors.gold,
       outlineOffset: '3px',
     },
+  },
+  breadcrumbEnglish: {
+    fontFamily: 'var(--font-petrona-light), serif',
+    fontWeight: 300,
   },
   notFound: {
     padding: '48px 24px',
