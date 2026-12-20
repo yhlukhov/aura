@@ -20,10 +20,10 @@ export function Footer() {
       <h5 {...stylex.props(styles.tagline)}>
         {t('footerContact', 'Have questions or ideas? Contact us at')}{' '}
         <Link
-          href='mailto:yhlukhov@gmail.com'
+          href='mailto:aura.space.org@gmail.com'
           {...stylex.props(styles.emailLink)}
         >
-          yhlukhov@gmail.com
+          aura.space.org@gmail.com
         </Link>
       </h5>
     </footer>
