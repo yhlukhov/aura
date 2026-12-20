@@ -1,6 +1,12 @@
+import Script from 'next/script'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { Cormorant_Garamond, Lora, Petrona, Playfair_Display } from 'next/font/google'
+import {
+  Cormorant_Garamond,
+  Lora,
+  Petrona,
+  Playfair_Display,
+} from 'next/font/google'
 import { Providers } from '@/components/providers'
 import { getLocationFromAcceptLanguage } from '@/lib/store/utils'
 import './globals.css'
@@ -33,6 +39,17 @@ const petronaLight = Petrona({
   weight: '300',
   display: 'swap',
 })
+
+const META_PIXEL_SCRIPT = `!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1688723086083158');
+fbq('track', 'PageView');`
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -79,7 +96,21 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       lang={initialLocale === 'ua' ? 'uk' : initialLocale}
       className={`${spiritualDisplay.variable} ${spiritualItalic.variable} ${spiritualClassic.variable} ${petronaLight.variable}`}
     >
+      <head>
+        <Script id='meta-pixel' strategy='beforeInteractive'>
+          {META_PIXEL_SCRIPT}
+        </Script>
+      </head>
       <body>
+        <noscript>
+          <img
+            height='1'
+            width='1'
+            style={{ display: 'none' }}
+            src='https://www.facebook.com/tr?id=1688723086083158&ev=PageView&noscript=1'
+            alt=''
+          />
+        </noscript>
         <Providers initialLocale={initialLocale}>{children}</Providers>
       </body>
     </html>
