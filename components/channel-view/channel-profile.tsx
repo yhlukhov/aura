@@ -15,6 +15,7 @@ type ChannelProfileData = Pick<
   | 'id'
   | 'name'
   | 'url'
+  | 'author'
   | 'atAddress'
   | 'country'
   | 'description'
@@ -101,12 +102,9 @@ export function ChannelProfile({
             {...stylex.props(styles.address)}
           >
             {channel.atAddress}
-            <span {...stylex.props(styles.meta)}> · {channel.country}</span>
-            <span {...stylex.props(styles.meta)}>
-              {' '}
-              {t('countVideos', { defaultValue_one: '· {{count}} video', defaultValue_other: '· {{count}} videos', count: videoCount })}
-            </span>
           </Link>
+          <span {...stylex.props(styles.meta)}> · {channel.country}</span>
+          <span {...stylex.props(styles.meta)}> · {channel.author}</span>
 
           <div {...stylex.props(styles.descriptionArea)}>
             <p
@@ -135,14 +133,18 @@ export function ChannelProfile({
               data-channel-description-toggle
               {...stylex.props(styles.expandButton)}
             >
-              {isExpanded ? t('showLess', 'Show less') : t('showMore', '… Show more')}
+              {isExpanded
+                ? t('showLess', 'Show less')
+                : t('showMore', '… Show more')}
             </button>
           )}
 
           {channelPriceMarkers(channel.price, t)}
 
           <nav
-            aria-label={t('nameLinks', '{{name}} links', { name: channel.name })}
+            aria-label={t('nameLinks', '{{name}} links', {
+              name: channel.name,
+            })}
             {...stylex.props(styles.links)}
           >
             <div {...stylex.props(styles.linkItems)}>
@@ -151,7 +153,9 @@ export function ChannelProfile({
                   <ChannelLinkItem key={link.id} link={link} />
                 ))
               ) : (
-                <p {...stylex.props(styles.noLinks)}>{t('noLinksAddedYet', 'No links added yet.')}</p>
+                <p {...stylex.props(styles.noLinks)}>
+                  {t('noLinksAddedYet', 'No links added yet.')}
+                </p>
               )}
             </div>
             {editHref && (
@@ -170,27 +174,33 @@ export function ChannelProfile({
 }
 
 function channelPriceMarkers(
-  price: ("free" | "membership" | "donation")[] | null,
+  price: ('free' | 'membership' | 'donation')[] | null,
   translate: (key: string, fallback: string) => string,
 ) {
   {
-    return price && price.length > 0 && (
-      <ul aria-label={translate('pricingOptions', 'Pricing options')} {...stylex.props(styles.prices)}>
-        {price.map((price, index) => (
-          <li key={`${price}-${index}`} {...stylex.props(styles.price)}>
-            <span
-              aria-hidden='true'
-              {...stylex.props(
-                styles.priceMarker,
-                price === 'free' && styles.freeMarker,
-                price === 'membership' && styles.membershipMarker,
-                price === 'donation' && styles.donationMarker,
-              )}
-            />
-            {translate(price, price)}
-          </li>
-        ))}
-      </ul>
+    return (
+      price &&
+      price.length > 0 && (
+        <ul
+          aria-label={translate('pricingOptions', 'Pricing options')}
+          {...stylex.props(styles.prices)}
+        >
+          {price.map((price, index) => (
+            <li key={`${price}-${index}`} {...stylex.props(styles.price)}>
+              <span
+                aria-hidden='true'
+                {...stylex.props(
+                  styles.priceMarker,
+                  price === 'free' && styles.freeMarker,
+                  price === 'membership' && styles.membershipMarker,
+                  price === 'donation' && styles.donationMarker,
+                )}
+              />
+              {translate(price, price)}
+            </li>
+          ))}
+        </ul>
+      )
     )
   }
 }
@@ -341,6 +351,9 @@ const styles = stylex.create({
   meta: {
     color: colors.mutedPlum,
     fontWeight: 400,
+    fontSize: '14px',
+    lineHeight: 1.5,
+    overflowWrap: 'anywhere',
   },
   descriptionArea: {
     position: 'relative',
