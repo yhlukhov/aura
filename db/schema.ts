@@ -6,6 +6,7 @@ import {
   timestamp,
   integer,
   varchar,
+  primaryKey,
 } from 'drizzle-orm/pg-core'
 import { relations } from 'drizzle-orm'
 
@@ -46,8 +47,20 @@ export const channels = pgTable('channels', {
   topImageUrl: text('top_image_url').notNull(),
   country: countryEnum('country').notNull(),
   language: languageEnum('language').default('silent').notNull(),
+  likes: integer('likes').notNull().default(0),
   createdAt: timestamp('created_at').notNull(),
 })
+
+export const channelLikes = pgTable(
+  'channel_likes',
+  {
+    channelId: integer('channel_id')
+      .notNull()
+      .references(() => channels.id, { onDelete: 'cascade' }),
+    visitorId: text('visitor_id').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.channelId, table.visitorId] })],
+)
 
 // Таблиця лінків
 export const links = pgTable('links', {

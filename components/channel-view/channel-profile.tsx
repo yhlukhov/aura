@@ -9,6 +9,7 @@ import { colors } from '@/components/channel-list-view/tokens.stylex'
 import { channelActionButton } from './channel-action-button.stylex'
 import { ChannelLinkItem } from './channel-link-item'
 import { useTranslation } from 'react-i18next'
+import { HeartIcon } from '@/components/common/heart-icon'
 
 type ChannelProfileData = Pick<
   Channel,
@@ -22,6 +23,7 @@ type ChannelProfileData = Pick<
   | 'imageUrl'
   | 'topImageUrl'
   | 'price'
+  | 'likes'
 > & { links: ChannelLink[] }
 
 export function ChannelProfile({
@@ -90,7 +92,10 @@ export function ChannelProfile({
               <h1 {...stylex.props(styles.name)}>{channel.name}</h1>
             </Link>
             {editHref && (
-              <Link href={editHref} {...stylex.props(channelActionButton.root)}>
+              <Link
+                href={editHref}
+                {...stylex.props(channelActionButton.root, styles.editLink)}
+              >
                 {t('edit', 'Edit')}
               </Link>
             )}
@@ -157,6 +162,10 @@ export function ChannelProfile({
                   {t('noLinksAddedYet', 'No links added yet.')}
                 </p>
               )}
+              <HeartIcon
+                channelId={channel.id}
+                initialLikes={channel.likes}
+              />
             </div>
             {editHref && (
               <Link
@@ -299,8 +308,11 @@ const styles = stylex.create({
   nameRow: {
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: '16px',
+    flexWrap: 'wrap',
+  },
+  editLink: {
+    marginInlineStart: 'auto',
   },
   name: {
     margin: 0,
