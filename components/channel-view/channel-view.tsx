@@ -102,7 +102,6 @@ export function ChannelView({
         )}
         <ChannelProfile
           channel={channelProfile}
-          videoCount={videos.length}
           editHref={editHref}
         />
         <ChannelVideoList

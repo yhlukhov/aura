@@ -1,48 +1,48 @@
-import { db } from "@/db";
-import { asc, eq, getTableColumns, sql } from "drizzle-orm";
+import { db } from '@/db'
+import { asc, eq, getTableColumns, sql } from 'drizzle-orm'
 import {
- buildChannelConditions,
- parseChannelCountryFilter,
- parseChannelLanguageFilter,
- validateChannelOrderingSeed,
- validateChannelPaginationCursor,
- type ChannelCursor,
+  buildChannelConditions,
+  parseChannelCountryFilter,
+  parseChannelLanguageFilter,
+  validateChannelOrderingSeed,
+  validateChannelPaginationCursor,
+  type ChannelCursor,
 } from '@/actions/utils'
 import {
- channels,
- channelLikes,
- NewChannel,
- links,
- videos,
- type Channel,
- type NewLink,
- type NewVideo,
-} from "@/db/schema";
+  channels,
+  channelLikes,
+  NewChannel,
+  links,
+  videos,
+  type Channel,
+  type NewLink,
+  type NewVideo,
+} from '@/db/schema'
 
 const CHANNEL_PAGE_SIZE = 12
 
 export interface ChannelPage {
- channels: Channel[]
- nextCursor: ChannelCursor | null
- hasMore: boolean
+  channels: Channel[]
+  nextCursor: ChannelCursor | null
+  hasMore: boolean
 }
 
 export interface ChannelPageRequest {
- seed: string
- language: string
- country: string
- cursor: ChannelCursor | null
+  seed: string
+  language: string
+  country: string
+  cursor: ChannelCursor | null
 }
 
 export function getAllChannels() {
- return db.select().from(channels)
+  return db.select().from(channels)
 }
 
 export async function getChannels({
- seed,
- language: languageFilter,
- country: countryFilter,
- cursor,
+  seed,
+  language: languageFilter,
+  country: countryFilter,
+  cursor,
 }: ChannelPageRequest): Promise<ChannelPage> {
   validateChannelOrderingSeed(seed)
   const language = parseChannelLanguageFilter(languageFilter)
@@ -71,9 +71,7 @@ export async function getChannels({
   return {
     channels: pageRows.map(({ sortKey: _sortKey, ...channel }) => channel),
     nextCursor:
-      hasMore && lastRow
-        ? { sortKey: lastRow.sortKey, id: lastRow.id }
-        : null,
+      hasMore && lastRow ? { sortKey: lastRow.sortKey, id: lastRow.id } : null,
     hasMore,
   }
 }
@@ -82,19 +80,25 @@ export function getChannel(id: number) {
   return db.query.channels.findFirst({
     where: eq(channels.id, id),
     with: { links: true, videos: true },
-  });
+  })
 }
 
 export function createChannel(channel: NewChannel) {
-  return db.insert(channels).values({
-    ...channel
-  }).returning({ id: channels.id })
+  return db
+    .insert(channels)
+    .values({
+      ...channel,
+    })
+    .returning({ id: channels.id })
 }
 
 export function updateChannel(id: number, channel: NewChannel) {
-  return db.update(channels).set({
-    ...channel
-  }).where(eq(channels.id, id))
+  return db
+    .update(channels)
+    .set({
+      ...channel,
+    })
+    .where(eq(channels.id, id))
 }
 
 export async function likeChannel(channelId: number, visitorId: string) {
@@ -130,8 +134,8 @@ export async function likeChannel(channelId: number, visitorId: string) {
   return result.rows[0]
 }
 
-export function addVideoToChannel(channelId: number, video: NewVideo) {
-  return db.insert(videos).values({...video})
+export function addVideoToChannel(video: NewVideo) {
+  return db.insert(videos).values({ ...video })
 }
 
 export function addLinkToChannel(channelId: number, link: NewLink) {

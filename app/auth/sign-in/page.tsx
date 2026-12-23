@@ -21,7 +21,7 @@ export default function SignInForm() {
   const [error, setError] = useState<LoginError>(null)
 
   async function signInWithGoogle() {
-    const { data, error } = await authClient.signIn.social({
+    const { error } = await authClient.signIn.social({
       provider: 'google',
       callbackURL: '/admin',
     })
@@ -35,15 +35,15 @@ export default function SignInForm() {
       <Stars />
       <div {...stylex.props(styles.content)}>
         <Header />
-        <section
-          aria-labelledby='sign-in-title'
-          {...stylex.props(styles.card)}
-        >
+        <section aria-labelledby='sign-in-title' {...stylex.props(styles.card)}>
           <h2 {...stylex.props(styles.title)} id='sign-in-title'>
             {t('signIn', 'Sign in')}
           </h2>
           <p {...stylex.props(styles.description)}>
-            {t('useYourGoogleAccountToContinueToAura', 'Use your Google account to continue to Aura Space.')}
+            {t(
+              'useYourGoogleAccountToContinueToAura',
+              'Use your Google account to continue to Aura Space.',
+            )}
           </p>
           <button
             type='button'

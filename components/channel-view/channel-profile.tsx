@@ -28,11 +28,9 @@ type ChannelProfileData = Pick<
 
 export function ChannelProfile({
   channel,
-  videoCount,
   editHref,
 }: {
   channel: ChannelProfileData
-  videoCount: number
   editHref?: string
 }) {
   const { t } = useTranslation()

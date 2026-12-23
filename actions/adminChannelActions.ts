@@ -26,7 +26,8 @@ const CHANNEL_NOT_FOUND = 'This channel could not be found.'
 const REQUIRED_FIELDS = 'Please complete all required fields.'
 const INVALID_VIDEO_URL = `Enter a valid video URL starting with http:// or https:// (${MAX_TEXT_LENGTH} characters or fewer).`
 const VIDEO_URL_TOO_LONG = `The video URL must be ${MAX_TEXT_LENGTH} characters or fewer.`
-const INVALID_VIDEO_DURATION = 'Enter the video duration as a whole number of seconds.'
+const INVALID_VIDEO_DURATION =
+  'Enter the video duration as a whole number of seconds.'
 const INVALID_VIDEO_DATE = 'Choose a valid video creation date.'
 const COULD_NOT_ADD_VIDEO = 'We could not add the video. Please try again.'
 const INVALID_LINK_URL = `Enter a valid link URL starting with http:// or https:// (${MAX_TEXT_LENGTH} characters or fewer).`
@@ -35,8 +36,10 @@ const LINK_URL_TOO_LONG = `The link URL must be ${MAX_TEXT_LENGTH} characters or
 const INVALID_LINK_ICON_URL =
   'Enter a valid icon URL starting with http:// or https://, or a path within this site.'
 const COULD_NOT_ADD_LINK = 'We could not add the link. Please try again.'
-const COULD_NOT_CREATE_CHANNEL = 'We could not create the channel. Please try again.'
-const COULD_NOT_UPDATE_CHANNEL = 'We could not update the channel. Please try again.'
+const COULD_NOT_CREATE_CHANNEL =
+  'We could not create the channel. Please try again.'
+const COULD_NOT_UPDATE_CHANNEL =
+  'We could not update the channel. Please try again.'
 
 //* Create Channel Action *//
 export async function createChannelAction(
@@ -141,7 +144,7 @@ export async function addVideoAction(
   }
 
   try {
-    await addVideoToChannel(channelId, video)
+    await addVideoToChannel(video)
   } catch (error) {
     console.error('Failed to add video to channel', error)
     return COULD_NOT_ADD_VIDEO

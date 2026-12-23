@@ -5,7 +5,6 @@ import { countryAtom, languageAtom } from '@/lib/store'
 import type { ChannelCursor } from '@/actions/utils'
 import type { Channel } from '@/db/schema'
 import type { ChannelPage } from '@/actions/channelActions'
-import { colors } from './tokens.stylex'
 import { ChannelItem } from './channel-item'
 import { ChannelFilters } from './channel-filters'
 import { Footer } from './footer'
@@ -17,7 +16,6 @@ import {
   useObserveLoadNextPage,
   useSyncChannelQuery,
 } from './channel-list-hooks'
-import { useTranslation } from 'react-i18next'
 
 interface Props {
   initialPage: ChannelPage
@@ -32,7 +30,6 @@ export function ChannelList({
   countryOptions,
   languageOptions,
 }: Props) {
-  const { t } = useTranslation()
   const language = useAtomValue(languageAtom)
   const country = useAtomValue(countryAtom)
   const [visibleChannels, setVisibleChannels] = useState(initialPage.channels)
