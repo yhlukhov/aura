@@ -10,8 +10,14 @@ export function AdminChannelItem({ channel }: { channel: Channel }) {
       href={`/admin/channel/${channel.id}`}
       {...stylex.props(styles.card, stylex.defaultMarker())}
     >
-      <div aria-hidden='true' {...stylex.props(styles.stackLayer, styles.stackFar)} />
-      <div aria-hidden='true' {...stylex.props(styles.stackLayer, styles.stackNear)} />
+      <div
+        aria-hidden='true'
+        {...stylex.props(styles.stackLayer, styles.stackFar)}
+      />
+      <div
+        aria-hidden='true'
+        {...stylex.props(styles.stackLayer, styles.stackNear)}
+      />
       <div {...stylex.props(styles.imageWrapper)}>
         <Image
           src={channel.imageUrl}
@@ -25,6 +31,7 @@ export function AdminChannelItem({ channel }: { channel: Channel }) {
         <h3 {...stylex.props(styles.name)}>{channel.name}</h3>
         <h4 {...stylex.props(styles.author)}>{channel.atAddress}</h4>
         <div {...stylex.props(styles.description)}>{channel.description}</div>
+        <div {...stylex.props(styles.id)}>{channel.id}</div>
       </div>
     </Link>
   )
@@ -156,10 +163,25 @@ const styles = stylex.create({
     fontWeight: 400,
     lineHeight: 1.65,
     color: colors.mutedPlum,
-    overflowWrap: 'anywhere',
-    display: '-webkit-box',
-    WebkitLineClamp: 3,
-    WebkitBoxOrient: 'vertical',
+    minWidth: 0,
     overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  id: {
+    marginTop: 'auto',
+    paddingTop: '5px',
+    borderTopWidth: '1px',
+    borderTopStyle: 'solid',
+    borderTopColor: 'rgba(207, 182, 142, 0.35)',
+    fontFamily: 'var(--font-spiritual-classic), Georgia, serif',
+    fontSize: '8px',
+    fontWeight: 500,
+    lineHeight: 1,
+    color: colors.warmBronze,
+    textAlign: 'center',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
   },
 })
