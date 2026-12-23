@@ -35,7 +35,7 @@ export interface ChannelPageRequest {
 }
 
 export function getAllChannels() {
-  return db.select().from(channels)
+  return db.select().from(channels).orderBy(asc(channels.id))
 }
 
 export async function getChannels({
