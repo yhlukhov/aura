@@ -1,9 +1,12 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
-import { HeartIcon as LikeIcon } from '@animateicons/react/lucide'
+import {
+  HeartHandshakeIcon,
+  HeartIcon as LikeIcon,
+} from '@animateicons/react/lucide'
 import { colors } from '@/components/channel-list-view/tokens.stylex'
-import { likeChannelAction } from '@/actions/channelLikeActions'
+import { toggleChannelLikeAction } from '@/actions/channelLikeActions'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -33,6 +36,7 @@ export function HeartIcon({
   const { t } = useTranslation()
   const [likes, setLikes] = useState(initialLikes)
   const [hasLiked, setHasLiked] = useState(false)
+  const [likeStateReady, setLikeStateReady] = useState(false)
   const [storageUnavailable, setStorageUnavailable] = useState(false)
   const [errorKey, setErrorKey] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
@@ -40,19 +44,22 @@ export function HeartIcon({
 
   useEffect(() => {
     const key = likedChannelKey(channelId)
+    setLikeStateReady(false)
     setStorageUnavailable(false)
     setErrorKey(null)
     try {
       setHasLiked(localStorage.getItem(key) === 'true')
+      setLikeStateReady(true)
     } catch (error) {
       console.error('Failed to read the channel like state from local storage', error)
       setStorageUnavailable(true)
       setErrorKey('likeStorageUnavailable')
+      setLikeStateReady(true)
     }
 
     const syncLikeState = (event: StorageEvent) => {
-      if (event.key === key && event.newValue === 'true') {
-        setHasLiked(true)
+      if (event.key === key || event.key === null) {
+        setHasLiked(event.newValue === 'true')
       }
     }
 
@@ -61,7 +68,7 @@ export function HeartIcon({
   }, [channelId])
 
   const likeChannel = () => {
-    if (hasLiked || isSubmitting.current) {
+    if (isSubmitting.current || storageUnavailable) {
       return
     }
 
@@ -72,10 +79,6 @@ export function HeartIcon({
         const key = likedChannelKey(channelId)
         let visitorId: string
         try {
-          if (localStorage.getItem(key) === 'true') {
-            setHasLiked(true)
-            return
-          }
           visitorId = getOrCreateVisitorId()
         } catch (error) {
           console.error('Failed to access local storage for channel likes', error)
@@ -84,18 +87,18 @@ export function HeartIcon({
           return
         }
 
-        const updatedLikes = await likeChannelAction(channelId, visitorId)
-        setLikes(updatedLikes)
-        setHasLiked(true)
+        const result = await toggleChannelLikeAction(channelId, visitorId)
+        setLikes(result.likes)
+        setHasLiked(result.isLiked)
         try {
-          localStorage.setItem(key, 'true')
+          localStorage.setItem(key, String(result.isLiked))
         } catch (error) {
           console.error('Failed to save the channel like state to local storage', error)
           setStorageUnavailable(true)
           setErrorKey('likeStorageUnavailable')
         }
       } catch (error) {
-        console.error('Failed to like channel', error)
+        console.error('Failed to update channel like', error)
         setErrorKey('likeActionFailed')
       } finally {
         isSubmitting.current = false
@@ -107,14 +110,29 @@ export function HeartIcon({
     <>
       <button
         type='button'
-        aria-label={t('likeChannelWithCount', 'Like channel, {{likes}} likes', {
-          likes,
-        })}
-        disabled={isPending || hasLiked || storageUnavailable}
+        aria-label={
+          hasLiked
+            ? t('unlikeChannelWithCount', 'Unlike channel, {{likes}} likes', {
+                likes,
+              })
+            : t('likeChannelWithCount', 'Like channel, {{likes}} likes', {
+                likes,
+              })
+        }
+        disabled={!likeStateReady || isPending || storageUnavailable}
         onClick={likeChannel}
         {...stylex.props(styles.button)}
       >
-        <LikeIcon size={22} isAnimated={true} duration={1} color='#f59e0b' />
+        {hasLiked ? (
+          <HeartHandshakeIcon
+            size={22}
+            isAnimated={true}
+            duration={1}
+            color='#f59e0b'
+          />
+        ) : (
+          <LikeIcon size={22} isAnimated={true} duration={1} color='#f59e0b' />
+        )}
         <span>{t('like', 'Like')}</span>
         <span {...stylex.props(styles.heartEmoji)}>💕</span>
         <span aria-hidden='true' {...stylex.props(styles.count)}>

@@ -101,34 +101,30 @@ export function updateChannel(id: number, channel: NewChannel) {
     .where(eq(channels.id, id))
 }
 
-export async function likeChannel(channelId: number, visitorId: string) {
-  const result = await db.execute<{ likes: number }>(sql`
-    WITH locked_channel AS MATERIALIZED (
-      SELECT ${channels.id}, ${channels.likes}
-      FROM ${channels}
-      WHERE ${channels.id} = ${channelId}
-      FOR UPDATE
+export async function toggleChannelLike(channelId: number, visitorId: string) {
+  const result = await db.execute<{ likes: number; isLiked: boolean }>(sql`
+    WITH toggled_like AS (
+      INSERT INTO ${channelLikes} (channel_id, visitor_id, liked)
+      VALUES (${channelId}, ${visitorId}, true)
+      ON CONFLICT (channel_id, visitor_id)
+      DO UPDATE SET liked = NOT ${channelLikes.liked}
+      RETURNING liked
     ),
-    inserted_like AS (
-      INSERT INTO ${channelLikes} (channel_id, visitor_id)
-      SELECT locked_channel.id, ${visitorId}
-      FROM locked_channel
-      ON CONFLICT (channel_id, visitor_id) DO NOTHING
-      RETURNING channel_id
-    ),
-    incremented_channel AS (
+    updated_channel AS (
       UPDATE ${channels}
-      SET likes = ${channels.likes} + 1
+      SET likes = GREATEST(
+        ${channels.likes} + CASE WHEN toggled_like.liked THEN 1 ELSE -1 END,
+        0
+      )
+      FROM toggled_like
       WHERE ${channels.id} = ${channelId}
-        AND EXISTS (SELECT 1 FROM inserted_like)
       RETURNING likes
     )
     SELECT
-      COALESCE(
-        (SELECT likes FROM incremented_channel),
-        locked_channel.likes
-      ) AS likes
-    FROM locked_channel
+      updated_channel.likes AS likes,
+      toggled_like.liked AS "isLiked"
+    FROM toggled_like
+    CROSS JOIN updated_channel
   `)
 
   return result.rows[0]

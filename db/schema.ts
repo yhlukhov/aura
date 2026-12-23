@@ -5,6 +5,7 @@ import {
   text,
   timestamp,
   integer,
+  boolean,
   varchar,
   primaryKey,
 } from 'drizzle-orm/pg-core'
@@ -58,6 +59,7 @@ export const channelLikes = pgTable(
       .notNull()
       .references(() => channels.id, { onDelete: 'cascade' }),
     visitorId: text('visitor_id').notNull(),
+    liked: boolean('liked').notNull().default(true),
   },
   (table) => [primaryKey({ columns: [table.channelId, table.visitorId] })],
 )
