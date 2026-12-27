@@ -79,7 +79,12 @@ export async function getChannels({
 export function getChannel(id: number) {
   return db.query.channels.findFirst({
     where: eq(channels.id, id),
-    with: { links: true, videos: true },
+    with: {
+      links: true,
+      videos: {
+        orderBy: (videos, { desc }) => [desc(videos.createdAt)],
+      },
+    },
   })
 }
 
